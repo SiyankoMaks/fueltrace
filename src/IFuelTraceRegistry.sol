@@ -141,7 +141,7 @@ interface IFuelTraceRegistry {
     );
 
     function participantRegistry() external view returns (IParticipantRegistry);
-    function registerBatch(bytes32 batchId, bytes32 supplierId, bytes32 grade, bytes32 passportId, bytes32 sha256)
+    function registerBatch(bytes32 batchId, bytes32 supplierId, bytes32 grade, bytes32 passportId, bytes32 passportHash)
         external;
     function dispatchDelivery(bytes32 deliveryId, Route calldata route) external;
     function recordUnload(bytes32 deliveryId, bytes32 unloadId, Route calldata route, uint256 occurredAt) external;

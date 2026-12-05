@@ -5,13 +5,14 @@
 - [Техническое задание](TZ.md) описывает путь партии, требования к прототипу и критерии приёмки.
 - В [исследовании](docs/research.md) собраны сравнение аналогов, схема поставки, полномочия участников, правовые условия и сюжет презентации.
 - [Архитектура](docs/architecture.md) задаёт идентификаторы учебной поставки, модель двух реестров, переходы и обмен данными с приложением.
+- [Сценарии тестов смарт-контрактов](docs/contract-tests.md) описывают рабочую поставку, отказы и состояния продажи.
 - [Учебные метаданные и паспорта](data/README.md) содержат две поставки АИ-95, схему JSON и сценарии сверки PDF.
 - [Дорожная карта](ROADMAP.md) показывает этапы работы, их статус и правила фиксации прогресса в GitHub.
 - [Правила работы с проектом](AGENTS.md) описывают порядок разработки, проверки и подготовки материалов защиты.
 
 ## Запуск из чистого клона
 
-Для второго этапа проверены Foundry **1.10.1** и Solidity **0.8.39**. Forge скачивает версию компилятора, указанную в `foundry.toml`, при первой сборке. Команды ниже проверяют окружение на тестовом контракте `EnvironmentProbe`. Рабочие реестры предусмотрены этапом 4. [Релиз Foundry](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1) · [Релиз Solidity](https://github.com/argotorg/solidity/releases/tag/v0.8.39)
+Для реестров и эмуляции локальной цепочки проверены Foundry **1.10.1** и Solidity **0.8.39**. Forge скачивает версию компилятора, указанную в `foundry.toml`, при первой сборке. [Релиз Foundry](https://github.com/foundry-rs/foundry/releases/tag/v1.10.1) · [Релиз Solidity](https://github.com/argotorg/solidity/releases/tag/v0.8.39)
 
 В Windows x64 установите Foundry через PowerShell.
 
@@ -43,7 +44,7 @@ forge build
 forge test
 ```
 
-Ожидаемый результат текущего этапа — успешная сборка и тест `testProbeReportsChainContext`.
+Ожидаются успешная сборка и 23 пройденных теста. Проверки реестров охватывают Ф-01—Ф-06, а `testProbeReportsChainContext` проверяет окружение.
 
 ### Проверка одной командой в Windows
 
@@ -81,7 +82,20 @@ cast call --rpc-url $fuelTraceRpc $fuelTraceProbe.deployedTo 'chainId()(uint256)
 cast call --rpc-url $fuelTraceRpc $fuelTraceProbe.deployedTo 'chainTime()(uint256)'
 ```
 
-Ожидаемый результат — адрес контракта, ID `31337` и отметка времени цепочки в секундах Unix. Для другой локальной сети задайте URL с нужным портом и ID в своей копии `config/anvil.example.json` и используйте её в обоих окнах. Остановить Anvil можно сочетанием `Ctrl+C` в первом окне. [Формат передачи адресов реестров приложению](docs/architecture.md#развёртывание-и-передача-конфигурации)
+Ожидаемый результат — адрес контракта, ID `31337` и отметка времени цепочки в секундах Unix. Для другой локальной сети задайте URL с нужным портом и ID в своей копии `config/anvil.example.json` и используйте её в обоих окнах. Остановить Anvil можно сочетанием `Ctrl+C` в первом окне.
+
+### Развёртывание реестров в Anvil
+
+Запустите Anvil командой из первого окна предыдущего раздела. Во втором окне из корня проекта выполните команды ниже.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\script\Deploy-Local.ps1
+$fuelTraceDeployment = Get-Content -Raw deployments/local.json | ConvertFrom-Json
+$fuelTraceDeployment
+cast call --rpc-url $fuelTraceDeployment.rpcUrl $fuelTraceDeployment.fuelTraceRegistry 'participantRegistry()(address)'
+```
+
+Для PowerShell 7 используйте `pwsh -NoProfile -File ./script/Deploy-Local.ps1`. При использовании своей конфигурации передайте её путь через `-ConfigPath`. Скрипт проверяет ID локальной сети и использует первый аккаунт Anvil как администратора. После двух успешных транзакций он проверяет контракты по RPC и сохраняет адреса и первый блок развёртывания в `deployments/local.json`. Последний вызов должен вернуть адрес `participantRegistry` из этого файла. После чистого перезапуска Anvil повторите развёртывание. [Поля конфигурации и ABI](docs/architecture.md#развёртывание-и-передача-конфигурации)
 
 ### Проверка учебных данных
 
