@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "administrator": {
+    "accountIndex": 0,
+    "signer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+  },
+  "participants": [
+    {
+      "participantId": "SUPPLIER-01",
+      "role": "Supplier",
+      "name": "Учебная нефтебаза «Линия»",
+      "accountIndex": 1,
+      "signer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    },
+    {
+      "participantId": "CARRIER-01",
+      "role": "Carrier",
+      "name": "Учебный перевозчик «Маршрут»",
+      "accountIndex": 2,
+      "signer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+    },
+    {
+      "participantId": "STATION-01",
+      "role": "Station",
+      "name": "Учебная АЗС «Контур»",
+      "accountIndex": 5,
+      "signer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc"
+    },
+    {
+      "participantId": "STATION-02",
+      "role": "Station",
+      "name": "Учебная АЗС «Точка»",
+      "accountIndex": 6,
+      "signer": "0x976ea74026e726554db657fa54763abd0c3a0aa9"
+    }
+  ],
+  "trucks": [
+    {
+      "truckId": "TRUCK-01",
+      "carrierId": "CARRIER-01",
+      "compartmentIds": ["TRUCK-01-C1", "TRUCK-01-C2"]
+    }
+  ],
+  "hoses": [
+    {
+      "hoseId": "HOSE-01",
+      "carrierId": "CARRIER-01",
+      "accountIndex": 3,
+      "signer": "0x90f79bf6eb2c4f870365e785982e1f101e93b906"
+    },
+    {
+      "hoseId": "HOSE-02",
+      "carrierId": "CARRIER-01",
+      "accountIndex": 4,
+      "signer": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65"
+    }
+  ],
+  "stations": [
+    {
+      "stationId": "STATION-01",
+      "postalAddress": "г. Макетный, ул. Схемная, 12",
+      "tankIds": ["TANK-01"]
+    },
+    {
+      "stationId": "STATION-02",
+      "postalAddress": "г. Макетный, пер. Чертёжный, 4",
+      "tankIds": ["TANK-01"]
+    }
+  ],
+  "passports": [
+    {
+      "batchId": "BATCH-95-001",
+      "passportId": "PASSPORT-001",
+      "supplierId": "SUPPLIER-01",
+      "grade": "AI-95",
+      "number": "УП-95-001",
+      "issuedOn": "2026-12-02",
+      "manufacturer": "Учебный завод «Меридиан»",
+      "tests": [
+        { "name": "Октановое число (исследовательский метод)", "value": 95.8, "unit": "ед." },
+        { "name": "Массовая доля серы", "value": 6.4, "unit": "мг/кг" },
+        { "name": "Плотность при 15 °C", "value": 746.3, "unit": "кг/м³" }
+      ],
+      "pdfPath": "passports/PASSPORT-001.pdf",
+      "sha256": "0xdd1a7f363481acef02c19729cf06ffdc915edafda1a58fb7b2b34faad955a4b9",
+      "signer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "registeredAt": 1796454000
+    },
+    {
+      "batchId": "BATCH-95-002",
+      "passportId": "PASSPORT-002",
+      "supplierId": "SUPPLIER-01",
+      "grade": "AI-95",
+      "number": "УП-95-002",
+      "issuedOn": "2026-12-03",
+      "manufacturer": "Учебный завод «Меридиан»",
+      "tests": [
+        { "name": "Октановое число (исследовательский метод)", "value": 96.2, "unit": "ед." },
+        { "name": "Массовая доля серы", "value": 7.1, "unit": "мг/кг" },
+        { "name": "Плотность при 15 °C", "value": 749.1, "unit": "кг/м³" }
+      ],
+      "pdfPath": "passports/PASSPORT-002.pdf",
+      "sha256": "0xff74e2517d8245b1b3309f7657dd9b416dd4e8619b56f2495ea2ed6b5c70bacf",
+      "signer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "registeredAt": 1796454300
+    }
+  ],
+  "dispatches": [
+    {
+      "deliveryId": "DELIVERY-001",
+      "batchId": "BATCH-95-001",
+      "carrierId": "CARRIER-01",
+      "truckId": "TRUCK-01",
+      "compartmentId": "TRUCK-01-C1",
+      "hoseId": "HOSE-01",
+      "stationId": "STATION-01",
+      "signer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "dispatchedAt": 1796457600
+    },
+    {
+      "deliveryId": "DELIVERY-002",
+      "batchId": "BATCH-95-002",
+      "carrierId": "CARRIER-01",
+      "truckId": "TRUCK-01",
+      "compartmentId": "TRUCK-01-C2",
+      "hoseId": "HOSE-02",
+      "stationId": "STATION-01",
+      "signer": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "dispatchedAt": 1796461200
+    }
+  ],
+  "unloads": [
+    {
+      "unloadId": "UNLOAD-001",
+      "deliveryId": "DELIVERY-001",
+      "batchId": "BATCH-95-001",
+      "carrierId": "CARRIER-01",
+      "truckId": "TRUCK-01",
+      "compartmentId": "TRUCK-01-C1",
+      "hoseId": "HOSE-01",
+      "stationId": "STATION-01",
+      "signer": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "occurredAt": 1796460300,
+      "recordedAt": 1796460360
+    },
+    {
+      "unloadId": "UNLOAD-002",
+      "deliveryId": "DELIVERY-002",
+      "batchId": "BATCH-95-002",
+      "carrierId": "CARRIER-01",
+      "truckId": "TRUCK-01",
+      "compartmentId": "TRUCK-01-C2",
+      "hoseId": "HOSE-02",
+      "stationId": "STATION-01",
+      "signer": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+      "occurredAt": 1796463600,
+      "recordedAt": 1796463660
+    }
+  ],
+  "acceptances": [
+    {
+      "deliveryId": "DELIVERY-001",
+      "unloadId": "UNLOAD-001",
+      "stationId": "STATION-01",
+      "tankId": "TANK-01",
+      "signer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "acceptedAt": 1796460600
+    },
+    {
+      "deliveryId": "DELIVERY-002",
+      "unloadId": "UNLOAD-002",
+      "stationId": "STATION-01",
+      "tankId": "TANK-01",
+      "signer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "acceptedAt": 1796463900
+    }
+  ],
+  "sales": [
+    {
+      "stationId": "STATION-01",
+      "tankId": "TANK-01",
+      "grade": "AI-95",
+      "deliveryIds": ["DELIVERY-001", "DELIVERY-002"],
+      "signer": "0x9965507d1a55bcc2695c58ba16fb37d819b0a4dc",
+      "forSale": true,
+      "updatedAt": 1796464800,
+      "expiresAt": 1796472000
+    }
+  ],
+  "passportCheck": {
+    "batchId": "BATCH-95-001",
+    "alteredPdfPath": "passports/scenarios/PASSPORT-001-ALTERED.pdf",
+    "missingPdfPath": "passports/scenarios/PASSPORT-MISSING.pdf"
+  }
+}
