@@ -39,13 +39,19 @@ if (-not $accounts -or @($accounts)[0] -notmatch '^0x[0-9a-fA-F]{40}$') {
     throw 'Anvil did not return a deployment account.'
 }
 $deployer = @($accounts)[0]
+$broadcastMode = @()
+if ((Invoke-Foundry $cast @('block-number', '--rpc-url', $rpcUrl)) -eq '0') {
+    # A new Anvil chain has no transactions from an earlier broadcast.
+    $broadcastMode = @('--start-fresh')
+}
 
 Push-Location -LiteralPath $projectRoot
 try {
-    Invoke-Foundry $forge @(
+    $arguments = @(
         'script', 'script/Deploy.s.sol:Deploy', '--sig', 'run(uint256)', [string]$chainId,
         '--rpc-url', $rpcUrl, '--sender', $deployer, '--unlocked', '--broadcast', '--slow'
-    ) | Out-Host
+    ) + $broadcastMode
+    Invoke-Foundry $forge $arguments | Out-Host
 
     $broadcastPath = Join-Path $projectRoot "broadcast/Deploy.s.sol/$chainId/run-latest.json"
     $broadcast = Get-Content -Raw -LiteralPath $broadcastPath | ConvertFrom-Json
