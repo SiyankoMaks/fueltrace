@@ -85,10 +85,12 @@ cast call --rpc-url $fuelTraceRpc $fuelTraceProbe.deployedTo 'chainTime()(uint25
 
 ### Проверка учебных данных
 
-Из корня клона запустите PowerShell 7.4 или новее. Для проверки достаточно файлов репозитория.
+Для проверки нужны PowerShell 7.4 или новее и файлы репозитория. Выполните команду из корня клона.
 
 ```powershell
 pwsh -NoProfile -File ./script/Test-Metadata.ps1
 ```
+
+Если Windows сообщает, что `pwsh` не найден, укажите полный путь к `pwsh.exe`. Если PowerShell 7 ещё не установлен, установите его и откройте новое окно терминала. [Инструкция Microsoft](https://learn.microsoft.com/ru-ru/powershell/scripting/install/install-powershell-on-windows)
 
 Ожидаются `Verified` для двух исходных PDF, две партии в продаже `STATION-01/TANK-01`, `HashMismatch` для изменённой копии, `MissingFile` для отсутствующего PDF и строка `FuelTrace metadata check passed.` [Формат JSON, правила сверки и подготовка PDF](data/README.md)
