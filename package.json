@@ -1,0 +1,16 @@
+{
+  "name": "fueltrace",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "demo": "node script/emulator.js",
+    "start": "node app/server.js"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}
