@@ -1,0 +1,8 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+solc = "0.8.39"
+evm_version = "cancun"
